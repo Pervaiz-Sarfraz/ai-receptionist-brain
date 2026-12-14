@@ -32,12 +32,4 @@ A FastAPI service that extracts customer intent and appointment details from a m
 - `GET /api/v1/health` — health check
 - `POST /api/v1/conversations/extract-intent` — extract intent and details
 
-Example request body:
-
-```json
-{
-  "message": "I need to book an electrician for tomorrow afternoon in Lahore."
-}
-```
-
 Interactive API documentation is available at `/docs` while the server is running.
