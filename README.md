@@ -32,6 +32,6 @@ A FastAPI service that extracts customer intent and appointment details from a m
 - `GET /api/v1/health` — application and database health check
 - `POST /api/v1/conversations/extract-intent` — extract intent and details
 
-The `conversations` table is created automatically when the application starts. Each successful extraction stores the original message, extracted fields, intent, missing information, and creation time.
+The `conversations` table is created automatically when the application starts. Each successful extraction stores the original user message, the complete extracted intent response as JSON, and the creation timestamp.
 
 Interactive API documentation is available at `/docs` while the server is running.

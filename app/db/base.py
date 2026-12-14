@@ -1,5 +1,5 @@
-from sqlalchemy.orm import DeclarativeBase
+"""Backward-compatible import for the shared declarative base."""
 
+from app.db.database import Base
 
-class Base(DeclarativeBase):
-    pass
+__all__ = ["Base"]

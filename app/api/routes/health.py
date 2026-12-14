@@ -3,16 +3,16 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.session import get_session
+from app.db.database import get_db
 
 
 router = APIRouter()
 
 
 @router.get("/health", tags=["Health"])
-async def health_check(session: AsyncSession = Depends(get_session)):
+async def health_check(db: AsyncSession = Depends(get_db)):
     try:
-        await session.execute(text("SELECT 1"))
+        await db.execute(text("SELECT 1"))
     except SQLAlchemyError:
         raise HTTPException(
             status_code=503,

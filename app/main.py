@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app.core.config import settings
 from app.api.routes import health, conversations
-from app.db.session import close_database, initialize_database
+from app.db.database import close_database, initialize_database
 
 
 @asynccontextmanager

@@ -1,38 +1,24 @@
-from collections.abc import AsyncGenerator
+"""Backward-compatible aliases for database session imports."""
 
-from sqlalchemy.ext.asyncio import (
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
+from app.db.database import (
+    Base,
+    SessionLocal,
+    close_database,
+    engine,
+    get_db,
+    initialize_database,
 )
 
-from app.core.config import settings
-from app.db.base import Base
+get_session = get_db
+AsyncSessionLocal = SessionLocal
 
-
-engine = create_async_engine(
-    settings.DATABASE_URL,
-    pool_pre_ping=True,
-)
-SessionLocal = async_sessionmaker(
-    bind=engine,
-    class_=AsyncSession,
-    expire_on_commit=False,
-)
-
-
-async def initialize_database() -> None:
-    # Import models so their tables are registered with Base.metadata.
-    from app.db import models  # noqa: F401
-
-    async with engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
-
-
-async def close_database() -> None:
-    await engine.dispose()
-
-
-async def get_session() -> AsyncGenerator[AsyncSession, None]:
-    async with SessionLocal() as session:
-        yield session
+__all__ = [
+    "AsyncSessionLocal",
+    "Base",
+    "SessionLocal",
+    "close_database",
+    "engine",
+    "get_db",
+    "get_session",
+    "initialize_database",
+]
